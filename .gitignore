@@ -229,3 +229,4 @@ media/
 postgres-data/
 .vscode/
 .idea/
+staticfiles/
