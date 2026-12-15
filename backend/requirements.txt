@@ -4,3 +4,7 @@ psycopg==3.3.9
 psycopg-binary==3.3.9
 sqlparse==0.6.1
 tzdata==2026.6
+djangorestframework==3.16.0
+drf-spectacular==0.28.0
+drf-spectacular-sidecar==2026.1.1
+pillow==13.0.0
