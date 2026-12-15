@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>خطای سرور | انجمن علمی علوم کامپیوتر</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Tahoma, sans-serif;
+            min-height: 100vh;
+            background: #f8fafc;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .error-container {
+            width: 100%;
+            max-width: 520px;
+            text-align: center;
+        }
+
+        .error-code {
+            font-size: clamp(100px, 20vw, 160px);
+            font-weight: 800;
+            line-height: 1;
+            color: #dc2626;
+            margin-bottom: 24px;
+            letter-spacing: 8px;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin-bottom: 16px;
+        }
+
+        .description {
+            font-size: 15px;
+            color: #64748b;
+            line-height: 2.2;
+            margin-bottom: 32px;
+        }
+
+        .home-button {
+            display: inline-block;
+            padding: 13px 30px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+
+        .home-button:hover {
+            background: #1d4ed8;
+        }
+
+        .footer {
+            margin-top: 55px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 21px;
+            }
+
+            .description {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="error-container">
+
+        <div class="error-code">500</div>
+
+        <h1>مشکلی در سرور رخ داده است!</h1>
+
+        <p class="description">
+            متأسفانه هنگام پردازش درخواست شما مشکلی پیش آمده است.
+            لطفاً کمی بعد دوباره تلاش کنید.
+        </p>
+
+        <a href="/" class="home-button">
+            بازگشت به صفحه اصلی
+        </a>
+
+        <div class="footer">
+            انجمن علمی علوم کامپیوتر
+        </div>
+
+    </main>
+
+</body>
+</html>
