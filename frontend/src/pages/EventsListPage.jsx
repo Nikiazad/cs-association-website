@@ -6,12 +6,14 @@ import Spinner from '../components/Spinner/Spinner';
 import EmptyState from '../components/EmptyState/EmptyState';
 import Badge from '../components/Badge/Badge';
 
-function formatDate(dateString) {
+function formatDateTime(dateString) {
   if (!dateString) return '';
-  return new Date(dateString).toLocaleDateString('fa-IR', {
+  return new Date(dateString).toLocaleString('fa-IR', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
   });
 }
 
@@ -102,7 +104,14 @@ export default function EventsListPage() {
                   style={styles.cover}
                 />
               ) : null}
-              <p style={styles.meta}>تاریخ: {formatDate(event.starts_at)}</p>
+              <p style={styles.meta}>
+                شروع: {formatDateTime(event.starts_at)}
+              </p>
+              {event.ends_at ? (
+                <p style={styles.meta}>
+                  پایان: {formatDateTime(event.ends_at)}
+                </p>
+              ) : null}
               <p style={styles.meta}>مکان: {event.location}</p>
               <Badge
                 text={event.is_upcoming ? 'آینده' : 'گذشته'}

@@ -4,12 +4,14 @@ import { fetchEventBySlug } from '../api/events';
 import Spinner from '../components/Spinner/Spinner';
 import Button from '../components/Button/Button';
 
-function formatDate(dateString) {
+function formatDateTime(dateString) {
   if (!dateString) return '';
-  return new Date(dateString).toLocaleDateString('fa-IR', {
+  return new Date(dateString).toLocaleString('fa-IR', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
   });
 }
 
@@ -90,9 +92,13 @@ export default function EventDetailPage() {
 
       <h1>{event.title}</h1>
 
-      <p style={styles.meta}>تاریخ شروع: {formatDate(event.starts_at)}</p>
+      <p style={styles.meta}>
+        زمان شروع: {formatDateTime(event.starts_at)}
+      </p>
       {event.ends_at ? (
-        <p style={styles.meta}>تاریخ پایان: {formatDate(event.ends_at)}</p>
+        <p style={styles.meta}>
+          زمان پایان: {formatDateTime(event.ends_at)}
+        </p>
       ) : null}
       <p style={styles.meta}>مکان: {event.location}</p>
 
