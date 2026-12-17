@@ -1,6 +1,8 @@
 from django.db import models
 from core.models import TimeStampedModel
 from django.conf import settings
+from django.db.models import F
+from django.utils import timezone
 # Create your models here.
 
 class News(TimeStampedModel):
@@ -18,7 +20,12 @@ class News(TimeStampedModel):
                              related_name="news_articles",)
     
     class Meta:
-        ordering=["-published_at"]
+        ordering=[F("published_at").desc(nulls_last=True)]
 
+    def save(self,*args,**kwargs):
+        if self.is_published and self.published_at is None:
+            self.published_at=timezone.now()
+        super().save(*args,**kwargs)
+        
     def __str__(self):
         return self.title
