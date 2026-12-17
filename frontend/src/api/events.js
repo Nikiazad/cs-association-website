@@ -1,0 +1,97 @@
+
+const sampleEvents = [
+    {
+      title: 'کارگاه گیت و گیت‌هاب',
+      slug: 'git-workshop',
+      location: 'سالن اجتماعات',
+      starts_at: '2026-12-25T16:00:00+03:30',
+      ends_at: '2026-12-25T19:00:00+03:30',
+      cover_image: null,
+      is_upcoming: true,
+      description: 'در این کارگاه مبانی گیت و کار تیمی با گیت‌هاب آموزش داده می‌شود.',
+      registration_url: 'https://example.com/register',
+    },
+    {
+      title: 'کارگاه آشنایی با پایتون',
+      slug: 'python-workshop',
+      location: 'آزمایشگاه دانشکده کامپیوتر',
+      starts_at: '2027-01-10T10:00:00+03:30',
+      ends_at: '2027-01-10T13:00:00+03:30',
+      cover_image: null,
+      is_upcoming: true,
+      description: 'آشنایی با زبان پایتون و انجام تمرین‌های عملی مقدماتی.',
+      registration_url: 'https://example.com/register-python',
+    },
+    {
+      title: 'نشست آزاد شبکه‌سازی',
+      slug: 'networking-meetup',
+      location: 'پارک علم و فناوری',
+      starts_at: '2027-02-01T17:00:00+03:30',
+      ends_at: null,
+      cover_image: null,
+      is_upcoming: true,
+      description: 'نشستی دوستانه برای آشنایی دانشجویان و فعالان حوزه‌ی فناوری.',
+      registration_url: null,
+    },
+    {
+      title: 'مسابقه برنامه‌نویسی ACM',
+      slug: 'acm-contest',
+      location: 'دانشکده فنی',
+      starts_at: '2026-11-15T09:00:00+03:30',
+      ends_at: '2026-11-15T17:00:00+03:30',
+      cover_image: null,
+      is_upcoming: false,
+      description: 'مسابقه‌ی سالانه‌ی برنامه‌نویسی با تیم‌های سه‌نفره.',
+      registration_url: null,
+    },
+    {
+      title: 'همایش امنیت سایبری',
+      slug: 'cyber-security-conf',
+      location: 'سالن همایش مرکزی',
+      starts_at: '2026-10-01T09:00:00+03:30',
+      ends_at: '2026-10-01T18:00:00+03:30',
+      cover_image: null,
+      is_upcoming: false,
+      description: 'همایش یک‌روزه با سخنرانی‌های تخصصی در حوزه‌ی امنیت.',
+      registration_url: 'https://example.com/register-security',
+    },
+    {
+      title: 'کارگاه مبانی لینوکس',
+      slug: 'linux-basics',
+      location: 'آزمایشگاه ۳',
+      starts_at: '2026-08-20T10:00:00+03:30',
+      ends_at: '2026-08-20T12:00:00+03:30',
+      cover_image: null,
+      is_upcoming: false,
+      description: 'آشنایی با خط فرمان و ابزارهای پایه‌ی لینوکس.',
+      registration_url: null,
+    },
+  ];
+  
+  function delay(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+  
+  // GET /api/events/
+  export async function fetchEvents() {
+    // TODO: بعداً با client.js به API واقعی وصل شود
+    await delay(500);
+    return {
+      count: sampleEvents.length,
+      next: null,
+      previous: null,
+      results: sampleEvents,
+    };
+  }
+  
+  // GET /api/events/<slug>/
+  export async function fetchEventBySlug(slug) {
+    // TODO: بعداً با client.js به API واقعی وصل شود
+    await delay(500);
+    const event = sampleEvents.find((e) => e.slug === slug);
+    if (!event) {
+      // مطابق api-contract: 404 و بدنه {"detail": "..."}
+      throw new Error('رویداد پیدا نشد');
+    }
+    return event;
+  }
