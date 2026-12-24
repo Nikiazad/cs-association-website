@@ -47,6 +47,8 @@ INSTALLED_APPS = [
     'news',
     'events',
     'members',
+    'magazine',
+    'professors',
 ]
 
 MIDDLEWARE = [
