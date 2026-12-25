@@ -1,0 +1,27 @@
+.contest-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px;
+  direction: rtl;
+}
+
+.contest-links-card {
+  flex: 1 1 220px;
+  padding: 24px 16px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  color: #111827;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+}
+
+.contest-links-card:hover,
+.contest-links-card:focus-visible {
+  border-color: #2563eb;
+  color: #2563eb;
+}
