@@ -1,0 +1,19 @@
+
+.error-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  margin: 20px 0;
+  background-color: #fff1f1;
+  border: 1px solid #f5c2c2;
+  border-radius: 12px;
+  text-align: center;
+  color: #b42318;
+}
+
+.error-message p {
+  margin: 0;
+  line-height: 1.8;
+}

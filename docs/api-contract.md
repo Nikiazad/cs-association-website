@@ -14,6 +14,7 @@
 | `GET /api/members/` | مرحله ۳ |
 | `GET /api/magazine/` و `GET /api/magazine/<slug>/` | مرحله ۳ |
 | `GET /api/auth/me/` | مرحله ۳ |
+| `GET /api/professors/` | ساخته شده |
 
 
 ## قواعد کلی
@@ -109,6 +110,30 @@
 ```
 
 `ends_at`، `cover_image` و `registration_url` می‌توانند `null` باشند. `is_upcoming` درست است اگر `starts_at` از الان به بعد باشد.
+
+
+## استادان
+
+`GET /api/professors/`
+
+بدون صفحه‌بندی؛ فقط استادان فعال، به ترتیب order و سپس name.
+
+یک آرایه‌ی ساده:
+
+```json
+[
+  {
+    "id": 1,
+    "name": "نام استاد",
+    "academic_rank": "Associate Professor",
+    "photo": "/media/professors/1.jpg",
+    "bio": "توضیحات استاد",
+    "research_interests": "Artificial Intelligence"
+  }
+]
+```
+
+`photo` می‌تواند `null` باشد. فقط استادانی برگردانده می‌شوند که `is_active = true` داشته باشند.
 
 
 ## اعضا
