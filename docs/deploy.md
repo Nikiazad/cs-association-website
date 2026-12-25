@@ -16,11 +16,11 @@ Uses the existing `db` service from `docker-compose.yml`:
 
 test-secret-123 is a dummy value for local testing only.
 
-    docker run --rm --network cs-association-website_default -e DJANGO_SECRET_KEY= -e POSTGRES_HOST=db cs-backend python manage.py migrate
+    docker run --rm --network cs-association-website_default -e DJANGO_SECRET_KEY=test-secret-123 -e POSTGRES_HOST=db cs-backend python manage.py migrate
 
 ## 4. Run the backend
 
-    docker run --rm --network cs-association-website_default -p 8000:8000 -e DJANGO_SECRET_KEY= -e POSTGRES_HOST=db cs-backend
+    docker run --rm --network cs-association-website_default -p 8000:8000 -e DJANGO_SECRET_KEY=test-secret-123 -e POSTGRES_HOST=db cs-backend
 
 Check: http://localhost:8000/api/health/ should return `{"status": "ok"}`.
 
