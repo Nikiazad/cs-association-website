@@ -1,0 +1,86 @@
+.members-page {
+    direction: rtl;
+    text-align: right;
+    padding: 24px 16px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  .members-heading {
+    margin: 0 0 20px;
+    font-size: 1.6rem;
+  }
+  
+  .members-section {
+    margin-bottom: 32px;
+  }
+  
+  .members-section-title {
+    margin: 0 0 16px;
+    font-size: 1.2rem;
+  }
+  
+  .members-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  
+  .member-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    padding: 12px;
+  }
+  
+  .member-photo {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  
+  .member-photo-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e5e5e5;
+    color: #444;
+    font-weight: 700;
+    font-size: 1.6rem;
+  }
+  
+  .member-name {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  
+  .member-title {
+    margin: 0;
+    color: #555;
+    font-size: 0.95rem;
+  }
+  
+  .member-bio {
+    margin: 0;
+    color: #333;
+    line-height: 1.7;
+    font-size: 0.9rem;
+  }
+  
+  @media (max-width: 600px) {
+    .members-page {
+      padding: 16px 12px;
+    }
+  
+    .members-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .member-photo {
+      width: 80px;
+      height: 80px;
+    }
+  }
