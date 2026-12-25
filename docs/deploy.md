@@ -1,37 +1,36 @@
-# Backend Deployment
+# Backend Dockerfile (Gunicorn)
 
-This project runs Django with Gunicorn and PostgreSQL using Docker Compose.
+Run all commands from the repository root.
 
-## Requirements
-- Docker Desktop
-- Docker Compose
+## 1. Build the image
 
-## Configuration
-Copy `.env.example` to `.env` and set your secret key and database password.
-Do not commit `.env` to Git.
+    docker build -t cs-backend ./backend
 
-## Start the application
-Run:
+## 2. Start the database
 
-    docker compose up --build
+Uses the existing `db` service from `docker-compose.yml`:
 
-The backend is available at http://localhost:8000/
-The admin page is available at http://localhost:8000/admin/
+    docker compose up -d db
 
-## Create an administrator
+## 3. Run migrations
 
-    docker compose exec backend python manage.py createsuperuser
+Replace `<secret-key>` with any long random string. Do not commit real secrets.
 
-## View backend logs
+    docker run --rm --network cs-association-website_default -e DJANGO_SECRET_KEY=<secret-key> -e POSTGRES_HOST=db cs-backend python manage.py migrate
 
-    docker compose logs -f backend
+## 4. Run the backend
 
-## Stop the application
+    docker run --rm --network cs-association-website_default -p 8000:8000 -e DJANGO_SECRET_KEY=<secret-key> -e POSTGRES_HOST=db cs-backend
+
+Check: http://localhost:8000/api/health/ should return `{"status": "ok"}`.
+
+## 5. Stop
+
+Press `Ctrl+C`, then:
 
     docker compose down
 
-To also delete the database and its stored data:
+## Notes
 
-    docker compose down -v
-
-Warning: The last command permanently deletes database data.
+- The network name comes from the repository folder name. If yours differs, find it with `docker network ls`.
+- If your database password is not the default, add `-e POSTGRES_PASSWORD=<password>` to steps 3 and 4.
