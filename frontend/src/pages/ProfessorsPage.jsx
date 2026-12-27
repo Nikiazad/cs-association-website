@@ -1,4 +1,4 @@
-function PerofessorsPage() {
+function ProfessorsPage() {
   return (
     <main>
       <h1>معرفی اساتید</h1>
@@ -6,4 +6,4 @@ function PerofessorsPage() {
   );
 }
 
-export default PerofessorsPage;
+export default ProfessorsPage;
