@@ -7,6 +7,11 @@ import EventDetailPage from "./pages/EventDetailPage";
 import AboutPage from "./pages/AboutPage";
 import MembersPage from "./pages/MembersPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import MagazineListPage from "./pages/MagazineListPage";
+import MagazineIssuePage from "./pages/MagazineIssuePage";
+import ContactPage from "./pages/ContactPage";
+import ProfessorsPage from "./pages/ProfessorsPage";
+import HonorsPage from "./pages/HonorsPage";
 
 function App() {
   return (
@@ -19,6 +24,11 @@ function App() {
         <Route path="/events/:slug" element={<EventDetailPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/members" element={<MembersPage />} />
+        <Route path="/magazine" element={<MagazineListPage />} />
+        <Route path="/magazine/:slug" element={<MagazineIssuePage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/professors" element={<ProfessorsPage />} />
+        <Route path="/honors" element={<HonorsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
