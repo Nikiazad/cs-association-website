@@ -12,24 +12,27 @@ import MagazineIssuePage from "./pages/MagazineIssuePage";
 import ContactPage from "./pages/ContactPage";
 import ProfessorsPage from "./pages/ProfessorsPage";
 import HonorsPage from "./pages/HonorsPage";
+import Layout from "./components/Layout/Layout";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/news" element={<NewsListPage />} />
-        <Route path="/news/:slug" element={<NewsDetailPage />} />
-        <Route path="/events" element={<EventsListPage />} />
-        <Route path="/events/:slug" element={<EventDetailPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/members" element={<MembersPage />} />
-        <Route path="/magazine" element={<MagazineListPage />} />
-        <Route path="/magazine/:slug" element={<MagazineIssuePage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/professors" element={<ProfessorsPage />} />
-        <Route path="/honors" element={<HonorsPage />} />
-        <Route path="*" element={<NotFoundPage />} />
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/news" element={<NewsListPage />} />
+          <Route path="/news/:slug" element={<NewsDetailPage />} />
+          <Route path="/events" element={<EventsListPage />} />
+          <Route path="/events/:slug" element={<EventDetailPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/members" element={<MembersPage />} />
+          <Route path="/magazine" element={<MagazineListPage />} />
+          <Route path="/magazine/:slug" element={<MagazineIssuePage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/professors" element={<ProfessorsPage />} />
+          <Route path="/honors" element={<HonorsPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );

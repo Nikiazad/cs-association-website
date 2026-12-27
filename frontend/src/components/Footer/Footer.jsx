@@ -1,4 +1,4 @@
-
+import { Link } from "react-router-dom";
 import "./Footer.css";
 
 function Footer({
@@ -23,10 +23,10 @@ function Footer({
         <div className="footer-column">
           <h3>دسترسی سریع</h3>
           <ul>
-            <li>صفحه اصلی</li>
-            <li>درباره ما</li>
-            <li>اخبار</li>
-            <li>رویدادها</li>
+            <li><Link to="/">صفحه اصلی</Link></li>
+            <li><Link to="/about">درباره ما</Link></li>
+            <li><Link to="/news">اخبار</Link></li>
+            <li><Link to="/events">رویدادها</Link></li>
           </ul>
         </div>
 
