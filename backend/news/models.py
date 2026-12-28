@@ -3,6 +3,7 @@ from core.models import TimeStampedModel
 from django.conf import settings
 from django.db.models import F
 from django.utils import timezone
+from core.validators import validate_image
 # Create your models here.
 
 class News(TimeStampedModel):
@@ -10,7 +11,7 @@ class News(TimeStampedModel):
     slug=models.SlugField(max_length=255,unique=True)
     summary=models.TextField()
     body=models.TextField()
-    cover_image=models.ImageField(upload_to="news/",null=True,blank=True)
+    cover_image=models.ImageField(upload_to="news/",null=True,blank=True,validators=[validate_image])
     published_at=models.DateTimeField(null=True,blank=True)
     is_published=models.BooleanField(default=False)
     author=models.ForeignKey(settings.AUTH_USER_MODEL,
