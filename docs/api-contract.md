@@ -15,6 +15,7 @@
 | `GET /api/magazine/` و `GET /api/magazine/<slug>/` | مرحله ۳ |
 | `GET /api/auth/me/` | مرحله ۳ |
 | `GET /api/professors/` | ساخته شده |
+| `GET /api/gallery/` و `GET /api/gallery/<slug>/` | ساخته شده |
 
 
 ## قواعد کلی
@@ -181,6 +182,57 @@
 ```json
 { "entry_url": "/magazine-issues/issue-1/index.html" }
 ```
+
+
+## گالری
+
+`GET /api/gallery/` (صفحه‌بندی‌شده؛ فقط آلبوم‌های منتشرشده، جدیدترین تاریخ رویداد اول)
+
+هر عضو `results` به این شکل است:
+
+```json
+{
+  "id": 1,
+  "title": "تصاویر کارگاه پایتون",
+  "slug": "python-workshop",
+  "description": "تصاویر مربوط به کارگاه پایتون",
+  "cover_image": "/media/gallery/covers/python.jpg",
+  "event_date": "2026-12-20",
+  "photos_count": 5
+}
+```
+
+`GET /api/gallery/<slug>/`
+
+همان فیلدهای بالا به‌علاوه‌ی فهرست عکس‌های آلبوم:
+
+```json
+{
+  "id": 1,
+  "title": "تصاویر کارگاه پایتون",
+  "slug": "python-workshop",
+  "description": "تصاویر مربوط به کارگاه پایتون",
+  "cover_image": "/media/gallery/covers/python.jpg",
+  "event_date": "2026-12-20",
+  "photos_count": 5,
+  "photos": [
+    {
+      "id": 1,
+      "image": "/media/gallery/photos/python-1.jpg",
+      "caption": "تصویر اول کارگاه",
+      "order": 1
+    }
+  ]
+}
+```
+
+- فقط آلبوم‌هایی که `is_published = true` دارند نمایش داده می‌شوند.
+- عکس‌ها بر اساس `order` و سپس زمان ایجاد مرتب می‌شوند.
+- `cover_image` و `event_date` می‌توانند `null` باشند.
+- `description` و `caption` در صورت خالی بودن رشته‌ی خالی هستند.
+- اگر آلبوم وجود نداشته باشد یا منتشر نشده باشد، پاسخ `404` است.
+- `photos_count` تعداد عکس‌های هر آلبوم را نشان می‌دهد.
+
 
 
 ## کاربر فعلی
