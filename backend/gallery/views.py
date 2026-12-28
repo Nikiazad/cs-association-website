@@ -1,4 +1,4 @@
-from django.db.models import Count, Prefetch
+from django.db.models import Count, F, Prefetch
 from rest_framework import generics
 
 from .models import Album, Photo
@@ -13,7 +13,10 @@ class AlbumListView(generics.ListAPIView):
             Album.objects
             .filter(is_published=True)
             .annotate(photos_count=Count("photos"))
-            .order_by("-event_date", "-created_at")
+            .order_by(
+                F("event_date").desc(nulls_last=True),
+                "-created_at",
+            )
         )
 
 
