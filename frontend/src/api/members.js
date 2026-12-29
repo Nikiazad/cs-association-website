@@ -1,6 +1,6 @@
 import { apiRequest } from "./client";
 
-const USE_MOCK_DATA = true;
+const USE_MOCK_DATA = import.meta.env.VITE_USE_MOCK_DATA === "true";
 
 // آواتار SVG ساده و غیرواقعی (بدون نیاز به اینترنت و بدون عکس واقعی)
 const sampleAvatar =
