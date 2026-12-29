@@ -69,7 +69,7 @@ const sampleEvents = [
   },
 ];
 
-const USE_MOCK_DATA = true;
+const USE_MOCK_DATA = import.meta.env.VITE_USE_MOCK_DATA === "true";
 
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
