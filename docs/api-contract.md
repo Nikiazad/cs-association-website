@@ -16,6 +16,7 @@
 | `GET /api/auth/me/` | مرحله ۳ |
 | `GET /api/professors/` | ساخته شده |
 | `GET /api/gallery/` و `GET /api/gallery/<slug>/` | ساخته شده |
+| `GET /api/honors/` | ساخته شده |
 
 
 ## قواعد کلی
@@ -256,3 +257,20 @@
 
 - آخرین اخبار: `GET /api/news/?page_size=3`
 - رویدادهای نزدیک: `GET /api/events/?upcoming=true&page_size=3`
+
+## افتخارات
+`GET /api/honors/` (صفحه‌بندی‌شده؛ فقط افتخارات منتشرشده، جدیدترین تاریخ اول)
+هر عضو results به شکل زیر است :
+```json
+{
+  "id": 1,
+  "title": "Programming Contest",
+  "description": "First place",
+  "date": "2026-12-29",
+  "image": null
+}
+```
+- فقط افتخاراتی که is_published = true دارند نمایش داده می‌شه  
+- افتخارات بر اساس جدیدترین date و در صورت یکسان بودن تاریخ، بر اساس order مرتب می‌شوند
+- image می‌تواند null باشد
+- description در صورت خالی بودن رشته‌ی خالی است
