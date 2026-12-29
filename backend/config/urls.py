@@ -32,6 +32,7 @@ urlpatterns = [
     path('api/magazine/',include('magazine.urls')),
     path("api/professors/", include("professors.urls")),
     path("api/gallery/", include("gallery.urls")),
+    path('api/auth/', include('accounts.urls')),
 ]
 
 if settings.DEBUG:
