@@ -69,25 +69,44 @@ const sampleEvents = [
   },
 ];
 
-const USE_MOCK_DATA = import.meta.env.VITE_USE_MOCK_DATA === "true";
+const USE_MOCK_DATA =true;
 
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 // GET /api/events/
-export async function fetchEvents() {
+export async function fetchEvents({ upcoming, page = 1 } = {}) {
   if (USE_MOCK_DATA) {
     await delay(500);
+
+    let filtered = [...sampleEvents];
+    if (upcoming === true) {
+      filtered = filtered.filter((e) => e.is_upcoming === true);
+    } else if (upcoming === false) {
+      filtered = filtered.filter((e) => e.is_upcoming === false);
+    }
+
+    const pageSize = 3;
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    const start = (page - 1) * pageSize;
+    const results = filtered.slice(start, start + pageSize);
+
     return {
-      count: sampleEvents.length,
-      next: null,
-      previous: null,
-      results: sampleEvents,
+      count: total,
+      results,
+      total_pages: totalPages,
+      current_page: page,
     };
   }
-  return apiRequest("/events/");
+
+  let url = `/events/?page=${page}`;
+  if (upcoming === true) url += "&upcoming=true";
+  if (upcoming === false) url += "&upcoming=false";
+  return apiRequest(url);
 }
+
 
 // GET /api/events/?upcoming=true&page_size=3
 export async function fetchUpcomingEvents() {
