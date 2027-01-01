@@ -1,0 +1,58 @@
+.magazine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 260px));
+  justify-content: center;
+  gap: 24px;
+}
+
+.magazine-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border, #e5e7eb);
+  border-radius: 14px;
+  background: var(--color-surface, #ffffff);
+  color: var(--color-text, #1f2937);
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.magazine-card:hover,
+.magazine-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.magazine-cover {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.magazine-cover-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary, #2563eb);
+  color: var(--color-on-primary, #ffffff);
+}
+
+.magazine-cover-placeholder strong {
+  font-size: 72px;
+}
+
+.magazine-info {
+  padding: 14px 16px;
+}
+
+.magazine-info h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.magazine-info p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--color-muted, #64748b);
+}
