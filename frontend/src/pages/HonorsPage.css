@@ -1,0 +1,89 @@
+.honors-page {
+  width: 100%;
+  padding: 24px 0;
+}
+
+.honors-page > h1 {
+  margin: 0 0 24px;
+  color: #1e293b;
+  font-size: 24px;
+  text-align: right;
+}
+
+.honors-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.honor-card {
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background-color: #fff;
+}
+
+.honor-image,
+.honor-image-placeholder {
+  width: 100%;
+  height: 180px;
+}
+
+.honor-image {
+  display: block;
+  object-fit: cover;
+}
+
+.honor-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f1f5f9;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.honor-content {
+  padding: 16px;
+}
+
+.honor-content time {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.honor-content h2 {
+  margin: 12px 0;
+  color: #1e293b;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.honor-content p {
+  margin: 0;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+@media (max-width: 768px) {
+  .honors-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .honors-page > h1 {
+    font-size: 20px;
+  }
+
+  .honors-list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .honor-image,
+  .honor-image-placeholder {
+    height: 160px;
+  }
+}
