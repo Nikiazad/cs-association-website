@@ -109,31 +109,38 @@ export default function ProfessorsPage() {
     <main style={styles.page}>
       <h1>اساتید</h1>
       <div style={styles.grid}>
-        {professors.map((p) => (
-          <div key={p.id} style={styles.card}>
-            {p.photo ? (
-              <img src={p.photo} alt={p.name} style={styles.photo} />
-            ) : (
-              <div style={styles.photoPlaceholder} aria-label="بدون عکس">
-                {p.name?.[0] || '?'}
-              </div>
-            )}
-            <div style={styles.info}>
-              <h2 style={styles.name}>{p.name}</h2>
-              <p style={styles.rank}>{p.academic_rank}</p>
-              <p style={styles.bio}>{p.bio}</p>
-              {p.research_interests?.length > 0 && (
-                <div style={styles.interests}>
-                  {p.research_interests.map((r, i) => (
-                    <span key={i} style={styles.interest}>
-                      {r}
-                    </span>
-                  ))}
+        {professors.map((p) => {
+          const interests = (p.research_interests || '')
+            .split(/[,،\n]/)
+            .map((s) => s.trim())
+            .filter(Boolean);
+
+          return (
+            <div key={p.id} style={styles.card}>
+              {p.photo ? (
+                <img src={p.photo} alt={p.name} style={styles.photo} />
+              ) : (
+                <div style={styles.photoPlaceholder} aria-label="بدون عکس">
+                  {p.name?.[0] || '?'}
                 </div>
               )}
+              <div style={styles.info}>
+                <h2 style={styles.name}>{p.name}</h2>
+                <p style={styles.rank}>{p.academic_rank}</p>
+                <p style={styles.bio}>{p.bio}</p>
+                {interests.length > 0 && (
+                  <div style={styles.interests}>
+                    {interests.map((r, i) => (
+                      <span key={i} style={styles.interest}>
+                        {r}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </main>
   );

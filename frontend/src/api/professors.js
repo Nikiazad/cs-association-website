@@ -1,23 +1,23 @@
 import { apiRequest } from "./client";
 
-export const USE_MOCK_DATA = true;
+export const USE_MOCK_DATA = import.meta.env.VITE_USE_MOCK_DATA === "true";
 
 const sampleProfessors = [
   {
     id: 1,
     name: "دکتر نمونه اول",
     academic_rank: "استاد",
-    photo: "/media/professors/sample1.jpg",
+    photo: null,
     bio: "بیوگرافی نمونه‌ی استاد اول. این متن ساختگی است.",
-    research_interests: ["هوش مصنوعی", "یادگیری ماشین"],
+    research_interests: "هوش مصنوعی، یادگیری ماشین",
   },
   {
     id: 2,
     name: "دکتر نمونه دوم",
     academic_rank: "دانشیار",
-    photo: "/media/professors/sample2.jpg",
+    photo: null,
     bio: "بیوگرافی نمونه‌ی استاد دوم.",
-    research_interests: ["شبکه‌های کامپیوتری", "امنیت"],
+    research_interests: "شبکه‌های کامپیوتری، امنیت",
   },
   {
     id: 3,
@@ -25,23 +25,23 @@ const sampleProfessors = [
     academic_rank: "استادیار",
     photo: null,
     bio: "بیوگرافی نمونه‌ی استاد سوم.",
-    research_interests: ["پایگاه داده", "بازیابی اطلاعات"],
+    research_interests: "پایگاه داده، بازیابی اطلاعات",
   },
   {
     id: 4,
     name: "دکتر نمونه چهارم",
     academic_rank: "استاد",
-    photo: "/media/professors/sample4.jpg",
+    photo: null,
     bio: "بیوگرافی نمونه‌ی استاد چهارم.",
-    research_interests: ["مهندسی نرم‌افزار"],
+    research_interests: "مهندسی نرم‌افزار",
   },
   {
     id: 5,
     name: "دکتر نمونه پنجم",
     academic_rank: "دانشیار",
-    photo: "/media/professors/sample5.jpg",
+    photo: null,
     bio: "بیوگرافی نمونه‌ی استاد پنجم.",
-    research_interests: ["سیستم‌های توزیع‌شده", "رایانش ابری"],
+    research_interests: "سیستم‌های توزیع‌شده، رایانش ابری",س
   },
 ];
 
